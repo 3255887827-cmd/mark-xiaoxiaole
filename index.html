@@ -1,0 +1,226 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0c3438">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="mark消消乐：60 秒消除马克的六个表情，连击冲高分！交换相邻表情，三个同款连成线。打开就能玩，不用下载。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="mark消消乐｜60秒表情消除大作战">
+  <meta property="og:description" content="震惊、暴怒、大哭、大笑、嘘声、无语——把马克的六种心情连成线！点开就能玩。">
+  <meta property="og:image" content="https://3255887827-cmd.github.io/mark-xiaoxiaole/assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="mark消消乐：六个表情，60秒消除挑战">
+  <meta property="og:site_name" content="mark消消乐">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="image_src" href="https://3255887827-cmd.github.io/mark-xiaoxiaole/assets/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta property="og:url" content="https://3255887827-cmd.github.io/mark-xiaoxiaole/">
+  <link rel="canonical" href="https://3255887827-cmd.github.io/mark-xiaoxiaole/">
+  <title>mark消消乐｜60秒表情消除大作战</title>
+  <link rel="icon" href="assets/face-laugh.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="assets/face-laugh.jpg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="ambient" aria-hidden="true">
+      <span class="ambient-doodle doodle-bang">!</span>
+      <span class="ambient-doodle doodle-hush">嘘…</span>
+      <span class="ambient-doodle doodle-cry">T_T</span>
+      <span class="ambient-doodle doodle-star">✦</span>
+      <span class="ambient-doodle doodle-star star-2">✦</span>
+      <span class="ambient-blob blob-1"></span>
+      <span class="ambient-blob blob-2"></span>
+    </div>
+
+    <main class="screens" id="screens">
+      <!-- 首页 -->
+      <section class="screen screen--start is-active" id="screen-start" aria-label="mark消消乐开始页">
+        <button class="sound-toggle sound-toggle--start" id="btn-start-sound" type="button" aria-label="关闭音效" title="音效开关">
+          <svg class="icon icon-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.1 3.4c.6.5 1.5.1 1.5-.7V6.8c0-.8-.9-1.2-1.5-.7L7.4 9.5H4Z"/><path class="sound-wave" d="M15.4 8.2c1 .9 1.6 2.3 1.6 3.8s-.6 2.9-1.6 3.8M18.1 5.7c1.6 1.7 2.5 3.9 2.5 6.3s-.9 4.6-2.5 6.3"/></svg>
+          <svg class="icon icon-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.1 3.4c.6.5 1.5.1 1.5-.7V6.8c0-.8-.9-1.2-1.5-.7L7.4 9.5H4Z"/><path d="m16 9 5 5m0-5-5 5"/></svg>
+        </button>
+
+        <div class="start-shell">
+          <div class="top-pill"><span class="top-pill-dot"></span>马克的六种心情</div>
+
+          <div class="face-strip" aria-hidden="true">
+            <span class="face-sticker" style="--rot:-9deg; --delay:-.2s"><img src="assets/face-shock.jpg" alt=""></span>
+            <span class="face-sticker" style="--rot:5deg; --delay:-1.1s"><img src="assets/face-rage.jpg" alt=""></span>
+            <span class="face-sticker" style="--rot:-4deg; --delay:-2.3s"><img src="assets/face-cry.jpg" alt=""></span>
+            <span class="face-sticker" style="--rot:7deg; --delay:-.7s"><img src="assets/face-laugh.jpg" alt=""></span>
+            <span class="face-sticker" style="--rot:-7deg; --delay:-1.8s"><img src="assets/face-hush.jpg" alt=""></span>
+            <span class="face-sticker" style="--rot:10deg; --delay:-2.8s"><img src="assets/face-speechless.jpg" alt=""></span>
+          </div>
+
+          <div class="logo-lockup">
+            <h1 class="logo" aria-label="mark消消乐">
+              <span class="logo-mark">mark</span><span class="logo-cn">消消乐</span>
+            </h1>
+            <p class="tagline">60 秒，把坏心情统统消掉！</p>
+          </div>
+
+          <div class="start-card">
+            <div class="start-best">
+              <span class="start-best-label">我的最高分</span>
+              <strong class="start-best-value" id="start-best">0</strong>
+            </div>
+            <button class="btn btn-primary btn-start" id="btn-start" type="button">
+              <span>开始挑战</span>
+              <span class="play-tri" aria-hidden="true"></span>
+            </button>
+            <div class="quick-rules" aria-label="玩法简介">
+              <div class="rule"><span class="rule-icon">⇄</span><span>交换相邻</span></div>
+              <div class="rule"><span class="rule-icon rule-icon--three">3</span><span>连成一线</span></div>
+              <div class="rule"><span class="rule-icon rule-icon--time">60</span><span>秒冲高分</span></div>
+            </div>
+          </div>
+
+          <p class="start-foot"><span class="foot-dot"></span>不用下载 · 打开就能玩<span class="foot-dot"></span></p>
+        </div>
+      </section>
+
+      <!-- 游戏 -->
+      <section class="screen screen--game" id="screen-game" aria-label="消消乐游戏" hidden>
+        <header class="game-top">
+          <div class="mini-brand">
+            <span class="mini-face"><img id="mood-face" src="assets/face-laugh.jpg" alt=""></span>
+            <span class="mini-title"><b>mark</b>消消乐</span>
+          </div>
+          <div class="top-actions">
+            <button class="icon-btn" id="btn-game-sound" type="button" aria-label="关闭音效" title="音效开关">
+              <svg class="icon icon-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.1 3.4c.6.5 1.5.1 1.5-.7V6.8c0-.8-.9-1.2-1.5-.7L7.4 9.5H4Z"/><path class="sound-wave" d="M15.4 8.2c1 .9 1.6 2.3 1.6 3.8s-.6 2.9-1.6 3.8M18.1 5.7c1.6 1.7 2.5 3.9 2.5 6.3s-.9 4.6-2.5 6.3"/></svg>
+              <svg class="icon icon-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.1 3.4c.6.5 1.5.1 1.5-.7V6.8c0-.8-.9-1.2-1.5-.7L7.4 9.5H4Z"/><path d="m16 9 5 5m0-5-5 5"/></svg>
+            </button>
+            <button class="icon-btn" id="btn-pause" type="button" aria-label="暂停游戏" title="暂停">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13M16 5.5v13"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="scoreboard" id="scoreboard">
+          <div class="score-block">
+            <span class="hud-label">本局得分</span>
+            <strong class="score-value" id="score" aria-live="polite">0</strong>
+          </div>
+          <div class="timer-block">
+            <div class="timer-head">
+              <span class="hud-label">剩余时间</span>
+              <strong class="timer-value"><span id="time">60</span><small>s</small></strong>
+            </div>
+            <div class="time-track" id="time-track" role="progressbar" aria-label="本局剩余时间" aria-valuemin="0" aria-valuemax="60" aria-valuenow="60">
+              <span class="time-fill" id="time-fill"></span>
+            </div>
+          </div>
+          <div class="best-block">
+            <span class="hud-label">最高分</span>
+            <strong class="best-value" id="best-game">0</strong>
+          </div>
+        </div>
+
+        <div class="board-area">
+          <div class="board-frame" id="board-frame">
+            <div class="board" id="board" role="grid" aria-label="7 列 9 行表情棋盘，点击或滑动交换相邻表情"></div>
+            <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+            <div class="combo-badge" id="combo-badge" aria-live="polite" hidden>
+              <span class="combo-spark">✦</span><span id="combo-text">连击 ×2</span><span class="combo-spark">✦</span>
+            </div>
+            <div class="time-banner" id="time-banner" hidden>
+              <span class="time-banner-emoji">⏰</span>
+              <strong>时间到！</strong>
+            </div>
+            <div class="loading-cover" id="loading-cover" hidden><span class="loader-face"></span><p>表情准备中…</p></div>
+          </div>
+          <div class="status-line">
+            <button class="hint-btn" id="btn-hint" type="button">
+              <span class="hint-bulb" aria-hidden="true">💡</span><span>给点提示</span>
+            </button>
+            <p class="status-text" id="status-text" aria-live="polite">三个同款表情连成线即可消除</p>
+          </div>
+        </div>
+
+        <div class="game-bottom">
+          <div class="gesture-tip"><span class="gesture-icon">☝</span> 滑动或点击交换相邻表情</div>
+        </div>
+
+        <div class="pause-layer" id="pause-layer" hidden>
+          <div class="pause-card" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+            <div class="pause-face"><img src="assets/face-hush.jpg" alt=""></div>
+            <p class="eyebrow">歇一会儿</p>
+            <h2 id="pause-title">先别消，喘口气</h2>
+            <p class="pause-sub">倒计时已暂停，回来继续冲分。</p>
+            <button class="btn btn-primary" id="btn-resume" type="button">继续游戏</button>
+            <button class="btn btn-secondary" id="btn-restart-pause" type="button">重新开始</button>
+            <button class="link-btn" id="btn-home-pause" type="button">回首页</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 结算 -->
+      <section class="screen screen--result" id="screen-result" aria-label="本局结算" hidden>
+        <div class="result-shell">
+          <div class="result-card">
+            <div class="result-face-wrap">
+              <span class="result-face-sticker"><img id="result-face" src="assets/face-laugh.jpg" alt=""></span>
+              <span class="result-face-spark spark-a">✦</span>
+              <span class="result-face-spark spark-b">✦</span>
+              <span class="new-record" id="new-record" hidden>新纪录</span>
+            </div>
+            <p class="eyebrow">时间到 · 本局成绩</p>
+            <div class="result-score-row">
+              <strong class="result-score" id="result-score">0</strong>
+              <span class="result-score-unit">分</span>
+            </div>
+            <div class="rank-tag" id="rank-tag">有点东西</div>
+            <h2 class="result-title" id="result-title">马克悄悄给你点了个赞</h2>
+            <p class="result-sub" id="result-sub">再快一点，下一局冲上更高分！</p>
+
+            <div class="result-stats">
+              <div class="result-stat"><strong id="stat-best">0</strong><span>历史最高</span></div>
+              <div class="result-stat"><strong id="stat-combo">0</strong><span>最高连锁</span></div>
+              <div class="result-stat"><strong id="stat-clear">0</strong><span>消除表情</span></div>
+            </div>
+
+            <button class="btn btn-primary" id="btn-replay" type="button">再来一局</button>
+            <button class="btn btn-secondary btn-share" id="btn-share" type="button">
+              <span class="share-arrow" aria-hidden="true">↗</span> 分享成绩给朋友
+            </button>
+            <button class="link-btn" id="btn-home" type="button">回首页</button>
+          </div>
+          <p class="result-foot">mark 说：每一种心情，都值得被消掉。</p>
+        </div>
+        <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+      </section>
+    </main>
+
+    <!-- 分享面板 -->
+    <div class="sheet-backdrop" id="share-sheet" hidden>
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="share-title">
+        <button class="sheet-close" id="btn-share-close" type="button" aria-label="关闭分享面板">×</button>
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <p class="eyebrow">分享成绩</p>
+        <h2 id="share-title">喊朋友来挑战</h2>
+        <p class="share-preview" id="share-preview">我现在是「有点东西」选手，来 mark消消乐 超过我！</p>
+        <div class="wechat-tip" id="wechat-tip" hidden>
+          <div class="wechat-tip-icon">···</div>
+          <p>在微信里，点右上角 <strong>···</strong><br>再选「分享给朋友」就能发出去啦</p>
+          <span class="wechat-tip-arrow" aria-hidden="true">↗</span>
+        </div>
+        <button class="btn btn-primary" id="btn-copy-share" type="button">复制链接和文案</button>
+        <button class="btn btn-secondary" id="btn-native-share" type="button" hidden>用系统分享</button>
+        <p class="share-url" id="share-url"></p>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <script src="engine.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
