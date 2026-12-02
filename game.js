@@ -756,9 +756,9 @@
 
     showScreen('game');
     syncControls();
+    startTimer();
     requestAnimationFrame(function () {
       animateDealIn();
-      startTimer();
       sound.start();
     });
   }
